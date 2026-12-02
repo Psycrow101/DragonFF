@@ -50,12 +50,12 @@ class OBJECT_OT_dff_add_2dfx_light(bpy.types.Operator, Add2DFXHelper):
     #######################################################
     def execute(self, context):
         obj = ext_2dfx_importer.create_light_object(self.color)
+        obj.data.shadow_soft_size = 1.0
         self.apply_2dfx_object(context, obj, '0')
 
         settings = obj.data.ext_2dfx
         settings.alpha = 0.784314
         settings.corona_far_clip = 200.0
-        settings.point_light_range = 1.0
         settings.corona_size = 0.2
         settings.shadow_size = 0.0
         settings.corona_show_mode = '0'

@@ -191,11 +191,11 @@ class ext_2dfx_importer:
 
         color = [i / 255 for i in entry.color[:3]]
         obj = ext_2dfx_importer.create_light_object(color)
+        obj.data.shadow_soft_size = entry.pointlightRange
 
         settings = obj.data.ext_2dfx
         settings.alpha = entry.color[3] / 255
         settings.corona_far_clip = entry.coronaFarClip
-        settings.point_light_range = entry.pointlightRange
         settings.corona_size = entry.coronaSize
         settings.shadow_size = entry.shadowSize
         settings.corona_show_mode = str(entry.coronaShowMode)

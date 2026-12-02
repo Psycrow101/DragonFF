@@ -45,7 +45,7 @@ class ext_2dfx_exporter:
                 list(int(255 * x) for x in list(obj.data.color) + [settings.alpha])
             )
         entry.coronaFarClip = settings.corona_far_clip
-        entry.pointlightRange = settings.point_light_range
+        entry.pointlightRange = obj.data.shadow_soft_size
         entry.coronaSize = settings.corona_size
         entry.shadowSize = settings.shadow_size
         entry.coronaShowMode = int(settings.corona_show_mode)

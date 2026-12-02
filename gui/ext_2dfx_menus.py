@@ -141,10 +141,6 @@ class Light2DFXObjectProps(bpy.types.PropertyGroup):
         description = "Corona visibility distance"
     )
 
-    point_light_range : bpy.props.FloatProperty(
-        description = "Point light source radius"
-    )
-
     export_view_vector : bpy.props.BoolProperty()
 
     view_vector : bpy.props.IntVectorProperty(
@@ -298,7 +294,7 @@ class EXT2DFXMenus:
 
         box.prop(obj.data, "color", text="Color")
         box.prop(settings, "alpha", text="Alpha")
-        box.prop(settings, "point_light_range", text="Point Light Range")
+        box.prop(obj.data, "shadow_soft_size", text="Point Light Range")
         box.prop(settings, "export_view_vector", text="Export View Vector")
         if settings.export_view_vector:
             box.prop(settings, "view_vector", text="View Vector")
